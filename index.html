@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Merry Christmas</title>
-<meta name="claude:search" content="An animated Christmas greeting card. Glowing particles gather into a spinning tree with a ribbon and a heart on top, beside a holiday message. Tap to replay.">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=EB+Garamond&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#0d0a18;color:#fff4f8;font-family:'EB Garamond',serif}
@@ -22,7 +21,6 @@
 <pre id="code"></pre>
 <div id="msg"><h1>Merry Christmas</h1><p id="to"></p><small id="love"></small></div>
 <script>
-// ===== SỬA Ở ĐÂY =====
 const TEN = "Kim Anh";
 const LOI_NHAN = "Anh yêu em";
 // =====================
@@ -45,7 +43,7 @@ const R = Math.random, P = [];
 function add(r,a,y,size,color,delay){
   P.push({r,a,y,size,color,delay, sx:(R()-.5)*2, sy:R()-.5, ph:R()*6.28});
 }
-// tán lá chia 8 tầng
+
 for(let i=0;i<14000;i++){
   const t = Math.sqrt(R()), tier = (t*8)%1;
   const r = t*.34*(.55+.45*tier)*(.35+.65*Math.sqrt(R()));
@@ -84,7 +82,7 @@ function draw(now){
       z = Math.sin(a);
     }
     py = top + p.y*S + z*p.r*S*.18;
-    px = (cx+p.sx*W*.6)*(1-k) + px*k;           // bụi bay tụ lại
+    px = (cx+p.sx*W*.6)*(1-k) + px*k;        
     py = (H/2+p.sy*H)*(1-k) + py*k;
     x.globalAlpha = (.7+.3*Math.sin(T*3+p.ph)) * (z<0?.6:1);
     x.fillStyle = p.color;
@@ -97,7 +95,7 @@ function draw(now){
 requestAnimationFrame(draw);
 
 // đoạn code gõ dần bên trái
-const text = `// Đêm Noel
+const text = `//  Noel
 const tree = new Pine();
 
 const light = gift.open();
@@ -116,7 +114,7 @@ const timer = setInterval(()=>{
   if(n >= text.length) clearInterval(timer);
 }, 35);
 
-// chạm để xem lại
+// rewatch
 addEventListener('click', ()=>{
   start = performance.now();
   document.getElementById('msg').style.opacity = 0;
